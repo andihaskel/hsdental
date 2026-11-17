@@ -28,24 +28,24 @@ const portraits = {
       </h2>
     </div>
 
-    <ul class="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+    <ul class="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-6">
       {
-        team.map((person, index) => (
-          <li class:list={[index % 3 === 1 && 'lg:mt-24']}>
+        team.map((person) => (
+          <li>
             <article>
               <figure class="relative aspect-[4/5] overflow-hidden bg-ink">
                 <Image
                   src={portraits[person.id as keyof typeof portraits]}
                   alt={`Retrato de ${person.name}`}
-                  widths={[320, 480, 640]}
-                  sizes="(min-width: 1024px) 28vw, (min-width: 768px) 45vw, 100vw"
+                  widths={[240, 360, 480]}
+                  sizes="(min-width: 1024px) 12vw, (min-width: 640px) 28vw, 42vw"
                   loading="lazy"
                   class="absolute inset-0 h-full w-full object-cover object-center"
                 />
               </figure>
-              <div class="mt-4 border-t border-line-strong pt-4">
-                <p class="text-[0.68rem] font-medium uppercase tracking-[0.14em] text-muted">{person.specialty}</p>
-                <h3 class="mt-2 text-xl font-semibold tracking-tight">{person.name}</h3>
+              <div class="mt-3 border-t border-line-strong pt-3">
+                <p class="text-[0.62rem] font-medium uppercase tracking-[0.12em] text-muted">{person.specialty}</p>
+                <h3 class="mt-1.5 text-base font-semibold tracking-tight">{person.name}</h3>
               </div>
             </article>
           </li>

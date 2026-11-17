@@ -30,11 +30,13 @@ export const site = {
   ],
   whatsapp: {
     display: '092 077 745',
-    href: 'https://wa.me/59892077745?text=Hola%2C%20quisiera%20solicitar%20una%20consulta%20en%20Haskel%20Socolovsky%20Odontolog%C3%ADa.',
-  },
-  /** Dentalink online booking. The short link is the one published by the clinic. */
-  booking: {
-    href: 'https://ff.healthatom.io/YUSARc',
+    /**
+     * Prefills a formal consultation request.
+     * Number: +598 92 077 745 (092 077 745).
+     */
+    href: `https://wa.me/59892077745?text=${encodeURIComponent(
+      'Buenos días. Me comunico para expresar mi interés en coordinar una consulta en Haskel Socolovsky Odontología. Quedo a la espera de su respuesta. Muchas gracias.',
+    )}`,
   },
   maps: {
     search:

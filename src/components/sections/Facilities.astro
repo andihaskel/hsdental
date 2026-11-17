@@ -4,7 +4,7 @@ import { facilityLead, facilityRow } from '../../data/facilities';
 import { site } from '../../data/site';
 import clinica from '../../assets/images/clinica.jpg';
 import consultorio from '../../assets/images/consultorio.jpg';
-import esterilizacion from '../../assets/images/esterilizacion.jpg';
+import esterilizacion from '../../assets/images/esterilizacion-sala.jpg';
 
 const tones = {
   'slate-light': 'bg-slate-light',
@@ -65,11 +65,11 @@ const tones = {
               <figure class="relative aspect-[5/4] overflow-hidden bg-slate-light">
                 <Image
                   src={esterilizacion}
-                  alt="Preparación del instrumental sobre una bandeja, en el área de esterilización"
-                  widths={[360, 540, 819]}
+                  alt="Área de esterilización con autoclaves, mesada y pileta"
+                  widths={[360, 540, 1024]}
                   sizes="(min-width: 640px) 33vw, 100vw"
                   loading="lazy"
-                  class="absolute inset-0 h-full w-full object-cover object-[center_18%]"
+                  class="absolute inset-0 h-full w-full object-cover object-center"
                 />
                 <figcaption class="absolute bottom-3 left-3 bg-white/85 px-2 py-1 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-ink">
                   {image.label}
