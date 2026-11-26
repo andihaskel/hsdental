@@ -1,10 +1,33 @@
 ---
 import { Image } from 'astro:assets';
-import { facilityLead, facilityRow } from '../../data/facilities';
+import { facilityRow } from '../../data/facilities';
 import { site } from '../../data/site';
 import clinica from '../../assets/images/clinica.jpg';
 import consultorio from '../../assets/images/consultorio.jpg';
+import consultorioRojo from '../../assets/images/consultorio-rojo.jpg';
+import salaAtencion from '../../assets/images/sala-atencion.jpg';
 import esterilizacion from '../../assets/images/esterilizacion-sala.jpg';
+
+const rowPhotos = {
+  'consultorio-rojo': {
+    src: consultorioRojo,
+    alt: 'Consultorio con sillón dental rojo, lámpara y ventana hacia la calle',
+    widths: [360, 540, 1024],
+    position: 'object-center',
+  },
+  'sala-atencion': {
+    src: salaAtencion,
+    alt: 'Sala de atención con varios sillones dentales junto a la ventana',
+    widths: [360, 540, 768],
+    position: 'object-[center_58%]',
+  },
+  esterilizacion: {
+    src: esterilizacion,
+    alt: 'Área de esterilización con autoclaves, mesada y pileta',
+    widths: [360, 540, 1024],
+    position: 'object-center',
+  },
+} as const;
 
 const tones = {
   'slate-light': 'bg-slate-light',
@@ -20,7 +43,7 @@ const tones = {
       <div>
         <p class="eyebrow">04 — Instalaciones</p>
         <h2 id="instalaciones-title" class="section-title mt-4">
-          Instalaciones y <span class="text-soft">tecnología.</span>
+          Nuestras <span class="text-soft">instalaciones.</span>
         </h2>
       </div>
       <p class="text-sm leading-relaxed text-muted">
@@ -38,9 +61,6 @@ const tones = {
           loading="lazy"
           class="absolute inset-0 h-full w-full object-cover object-center"
         />
-        <figcaption class="absolute bottom-3 left-3 bg-white/85 px-2 py-1 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-ink">
-          {facilityLead[0].label}
-        </figcaption>
       </figure>
       <figure class="relative aspect-[4/3] overflow-hidden bg-mist lg:col-span-5">
         <Image
@@ -51,39 +71,28 @@ const tones = {
           loading="lazy"
           class="absolute inset-0 h-full w-full object-cover object-[center_42%]"
         />
-        <figcaption class="absolute bottom-3 left-3 bg-white/85 px-2 py-1 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-ink">
-          {facilityLead[1].label}
-        </figcaption>
       </figure>
     </div>
 
     <ul class="mt-4 grid gap-4 sm:grid-cols-3 lg:mt-5 lg:gap-5">
       {
-        facilityRow.map((image) => (
-          <li>
-            {image.id === 'esterilizacion' ? (
-              <figure class="relative aspect-[5/4] overflow-hidden bg-slate-light">
+        facilityRow.map((image) => {
+          const photo = rowPhotos[image.id];
+          return (
+            <li>
+              <figure class:list={['relative aspect-[5/4] overflow-hidden', tones[image.tone]]}>
                 <Image
-                  src={esterilizacion}
-                  alt="Área de esterilización con autoclaves, mesada y pileta"
-                  widths={[360, 540, 1024]}
+                  src={photo.src}
+                  alt={photo.alt}
+                  widths={photo.widths}
                   sizes="(min-width: 640px) 33vw, 100vw"
                   loading="lazy"
-                  class="absolute inset-0 h-full w-full object-cover object-center"
+                  class:list={['absolute inset-0 h-full w-full object-cover', photo.position]}
                 />
-                <figcaption class="absolute bottom-3 left-3 bg-white/85 px-2 py-1 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-ink">
-                  {image.label}
-                </figcaption>
               </figure>
-            ) : (
-              <figure class:list={['relative aspect-[5/4]', tones[image.tone]]} role="img" aria-label={`${image.label}. Fotografía pendiente.`}>
-                <figcaption class="absolute bottom-3 left-3 right-3 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-ink/70">
-                  {image.label}
-                </figcaption>
-              </figure>
-            )}
-          </li>
-        ))
+            </li>
+          );
+        })
       }
     </ul>
   </div>
