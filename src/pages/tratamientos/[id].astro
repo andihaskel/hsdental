@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+import { treatments } from '../../data/treatments';
+import { team } from '../../data/team';
+import { breadcrumbSchema, treatmentPageSchema } from '../../utils/schema';
+
+export function getStaticPaths() {
+  return treatments.map((treatment) => ({
+    params: { id: treatment.id },
+    props: { treatment },
+  }));
+}
+
+const { treatment } = Astro.props;
+const professional = treatment.professionalId
+  ? team.find((person) => person.id === treatment.professionalId)
+  : undefined;
+const others = treatments.filter((item) => item.id !== treatment.id).slice(0, 4);
+
+const title = `${treatment.seoTitle} | ${site.shortName}`;
+const description = treatment.seoDescription;
+const path = `/tratamientos/${treatment.id}/`;
+const schemas = [
+  treatmentPageSchema(treatment),
+  breadcrumbSchema([
+    { name: 'Inicio', path: '/' },
+    { name: 'Tratamientos', path: '/tratamientos/' },
+    { name: treatment.name, path },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} path={path} schemas={schemas}>
+  <article class="bg-white">
+    <div class="site-container py-16 lg:py-24">
+      <nav aria-label="Miga de pan" class="text-sm text-muted">
+        <ol class="flex flex-wrap gap-2">
+          <li><a href="/" class="hover:opacity-60">Inicio</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/tratamientos/" class="hover:opacity-60">Tratamientos</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-ink">{treatment.name}</li>
+        </ol>
+      </nav>
+
+      <p class="eyebrow mt-8">{treatment.number} — {treatment.name}</p>
+      <h1 class="section-title mt-4 max-w-3xl">
+        {treatment.name}<br />
+        <span class="text-soft">en Montevideo.</span>
+      </h1>
+
+      <div class="mt-8 max-w-2xl space-y-5 text-[1.05rem] leading-relaxed text-body">
+        <p>{treatment.description}</p>
+        <p>{treatment.detail}</p>
+        <p>
+          La consulta se realiza en {site.address.lineFull}. Horario: {site.hours.summary}.
+        </p>
+        {
+          professional ? (
+            <p>
+              En el equipo, {professional.name} está a cargo de {professional.specialty.toLowerCase()}.
+            </p>
+          ) : null
+        }
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center gap-5">
+        <a href={site.whatsapp.href} class="btn btn-solid" target="_blank" rel="noopener noreferrer">
+          Reservar hora →
+        </a>
+        <a href="/#consulta" class="text-link text-sm">Volver a agendar en el sitio</a>
+      </div>
+
+      <section class="mt-16 border-t border-line-strong pt-10" aria-labelledby="otros-tratamientos">
+        <h2 id="otros-tratamientos" class="text-lg font-semibold tracking-tight">Otros tratamientos</h2>
+        <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+          {
+            others.map((item) => (
+              <li>
+                <a href={`/tratamientos/${item.id}/`} class="block border border-line p-4 hover:border-ink/30">
+                  <p class="text-xs text-muted">{item.number}</p>
+                  <p class="mt-1 font-medium">{item.name}</p>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-6">
+          <a href="/tratamientos/" class="text-link text-sm">Ver todos los tratamientos →</a>
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

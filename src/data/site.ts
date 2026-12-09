@@ -1,5 +1,5 @@
 /**
- * Clinic facts taken from the design reference.
+ * Clinic facts used across the site and structured data.
  */
 
 export const site = {
@@ -8,10 +8,10 @@ export const site = {
   legalName: 'Haskel Socolovsky Odontología',
   url: 'https://hsdental.com.uy',
   locale: 'es-UY',
-  lang: 'es-UY',
+  lang: 'es',
   title: 'Haskel Socolovsky Odontología | Clínica odontológica en Montevideo',
   description:
-    'Clínica odontológica en Montevideo. Odontología integral con un equipo de especialistas, en Av. Sarmiento 2553. Coordiná tu primera consulta.',
+    'Clínica odontológica en Pocitos, Montevideo. Ortodoncia, implantes, periodoncia y más, en Av. Sarmiento 2553. Coordiná tu consulta.',
   email: 'info@hsdental.com.uy',
   instagram: {
     handle: '@hs.dental',
@@ -19,10 +19,17 @@ export const site = {
   },
   address: {
     street: 'Av. Sarmiento 2553',
+    neighborhood: 'Pocitos',
     city: 'Montevideo',
+    postalCode: '11300',
     country: 'Uruguay',
     countryCode: 'UY',
     line: 'Av. Sarmiento 2553, Montevideo',
+    lineFull: 'Av. Sarmiento 2553, Pocitos, Montevideo',
+  },
+  geo: {
+    latitude: -34.914244,
+    longitude: -56.157457,
   },
   phones: [
     { display: '2711 7745', href: 'tel:+59827117745' },
@@ -30,6 +37,7 @@ export const site = {
   ],
   whatsapp: {
     display: '092 077 745',
+    e164: '+59892077745',
     /**
      * Prefills a formal consultation request.
      * Number: +598 92 077 745 (092 077 745).
@@ -51,14 +59,21 @@ export const site = {
     summary: 'Lunes a viernes, 9 a 20 h',
     days: 'Lunes a viernes',
     time: '9 a 20 h',
+    /** Schema.org OpeningHoursSpecification */
+    opens: '09:00',
+    closes: '20:00',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] as const,
   },
+  logoPath: '/logo.png',
+  ogImagePath: '/og.png',
 } as const;
 
+/** Root-relative anchors so they work from any page. */
 export const nav = [
-  { label: 'Tratamientos', href: '#tratamientos' },
-  { label: 'Equipo', href: '#equipo' },
-  { label: 'Reseñas', href: '#resenas' },
-  { label: 'Contacto', href: '#contacto' },
+  { label: 'Tratamientos', href: '/#tratamientos' },
+  { label: 'Equipo', href: '/#equipo' },
+  { label: 'Reseñas', href: '/#resenas' },
+  { label: 'Contacto', href: '/#contacto' },
 ] as const;
 
 export {

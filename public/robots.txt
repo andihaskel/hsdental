@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://hsdental.com.uy/sitemap-index.xml
+Host: https://hsdental.com.uy
+

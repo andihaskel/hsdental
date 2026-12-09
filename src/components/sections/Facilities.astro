@@ -84,7 +84,7 @@ const tones = {
                 <Image
                   src={photo.src}
                   alt={photo.alt}
-                  widths={photo.widths}
+                  widths={[...photo.widths]}
                   sizes="(min-width: 640px) 33vw, 100vw"
                   loading="lazy"
                   class:list={['absolute inset-0 h-full w-full object-cover', photo.position]}

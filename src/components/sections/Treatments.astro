@@ -23,9 +23,18 @@ import { treatments } from '../../data/treatments';
             <li id={treatment.id} class="scroll-mt-24 border-b border-line-strong py-7 pr-6">
               <div class="flex items-baseline gap-4">
                 <span class="text-xs text-muted">{treatment.number}</span>
-                <h3 class="text-[1.15rem] font-semibold tracking-tight">{treatment.name}</h3>
+                <h3 class="text-[1.15rem] font-semibold tracking-tight">
+                  <a href={`/tratamientos/${treatment.id}/`} class="hover:opacity-60">
+                    {treatment.name}
+                  </a>
+                </h3>
               </div>
               <p class="mt-3 pl-8 text-sm leading-relaxed text-body">{treatment.description}</p>
+              <p class="mt-3 pl-8">
+                <a href={`/tratamientos/${treatment.id}/`} class="text-link text-sm">
+                  Más información →
+                </a>
+              </p>
             </li>
           ))
         }
