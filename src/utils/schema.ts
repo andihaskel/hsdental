@@ -128,6 +128,23 @@ export function treatmentPageSchema(treatment: Treatment) {
   };
 }
 
+export function treatmentFaqSchema(treatment: Treatment) {
+  if (!treatment.faqs.length) return null;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: treatment.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  };
+}
+
 export function breadcrumbSchema(items: { name: string; path: string }[]) {
   return {
     '@context': 'https://schema.org',

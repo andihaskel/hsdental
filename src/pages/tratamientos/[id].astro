@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../data/site';
 import { treatments } from '../../data/treatments';
 import { team } from '../../data/team';
-import { breadcrumbSchema, treatmentPageSchema } from '../../utils/schema';
+import { breadcrumbSchema, treatmentFaqSchema, treatmentPageSchema } from '../../utils/schema';
 
 export function getStaticPaths() {
   return treatments.map((treatment) => ({
@@ -17,6 +17,7 @@ const professional = treatment.professionalId
   ? team.find((person) => person.id === treatment.professionalId)
   : undefined;
 const others = treatments.filter((item) => item.id !== treatment.id).slice(0, 4);
+const faqSchema = treatmentFaqSchema(treatment);
 
 const title = `${treatment.seoTitle} | ${site.shortName}`;
 const description = treatment.seoDescription;
@@ -28,6 +29,7 @@ const schemas = [
     { name: 'Tratamientos', path: '/tratamientos/' },
     { name: treatment.name, path },
   ]),
+  ...(faqSchema ? [faqSchema] : []),
 ];
 ---
 
@@ -50,9 +52,43 @@ const schemas = [
         <span class="text-soft">en Montevideo.</span>
       </h1>
 
-      <div class="mt-8 max-w-2xl space-y-5 text-[1.05rem] leading-relaxed text-body">
-        <p>{treatment.description}</p>
-        <p>{treatment.detail}</p>
+      <p class="mt-8 max-w-2xl text-[1.15rem] leading-relaxed text-body">
+        {treatment.description}
+      </p>
+
+      {
+        treatment.faqs.length ? (
+          <section class="mt-14 max-w-2xl" aria-labelledby="preguntas-frecuentes">
+            <h2 id="preguntas-frecuentes" class="text-lg font-semibold tracking-tight">
+              Preguntas frecuentes
+            </h2>
+            <div class="mt-6 border-t border-line-strong">
+              {treatment.faqs.map((faq) => (
+                <details class="group border-b border-line-strong py-5">
+                  <summary class="cursor-pointer list-none pr-8 text-[1.02rem] font-medium leading-snug tracking-tight marker:content-none [&::-webkit-details-marker]:hidden">
+                    <span class="flex items-start justify-between gap-4">
+                      <span>{faq.question}</span>
+                      <span
+                        aria-hidden="true"
+                        class="mt-0.5 shrink-0 text-muted transition group-open:rotate-45"
+                      >
+                        +
+                      </span>
+                    </span>
+                  </summary>
+                  <p class="mt-3 max-w-xl text-sm leading-relaxed text-body">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ) : (
+          <div class="mt-8 max-w-2xl space-y-5 text-[1.05rem] leading-relaxed text-body">
+            <p>{treatment.detail}</p>
+          </div>
+        )
+      }
+
+      <div class="mt-10 max-w-2xl space-y-3 text-sm leading-relaxed text-muted">
         <p>
           La consulta se realiza en {site.address.lineFull}. Horario: {site.hours.summary}.
         </p>
@@ -81,6 +117,7 @@ const schemas = [
                 <a href={`/tratamientos/${item.id}/`} class="block border border-line p-4 hover:border-ink/30">
                   <p class="text-xs text-muted">{item.number}</p>
                   <p class="mt-1 font-medium">{item.name}</p>
+                  <p class="mt-2 text-sm leading-relaxed text-body">{item.description}</p>
                 </a>
               </li>
             ))
