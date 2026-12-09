@@ -33,7 +33,28 @@ export const treatments: Treatment[] = [
       'Controles, limpiezas y prevención en Haskel Socolovsky Odontología, Av. Sarmiento 2553, Pocitos. Coordiná tu consulta.',
     detail:
       'La atención general incluye el seguimiento periódico del paciente y la coordinación con el resto del equipo cuando el caso requiere otra especialidad.',
-    faqs: [],
+    faqs: [
+      {
+        question: '¿Cada cuánto debo realizarme un control odontológico?',
+        answer:
+          'El intervalo entre controles se define según el estado de sus dientes y encías, sus antecedentes y su riesgo de desarrollar problemas como caries o enfermedad periodontal. En la consulta le indicaremos cuándo conviene realizar el próximo control.',
+      },
+      {
+        question: '¿Necesito una limpieza en cada control?',
+        answer:
+          'La indicación depende de lo que observemos en el examen, como la presencia de sarro, inflamación de las encías o antecedentes de enfermedad periodontal. La frecuencia y el tipo de limpieza se ajustan a las necesidades de cada paciente.',
+      },
+      {
+        question: '¿Es necesario tomar radiografías en la primera consulta?',
+        answer:
+          'Las radiografías se indican cuando aportan información relevante para el diagnóstico o la planificación del tratamiento. La decisión se toma después de revisar sus antecedentes y realizar el examen clínico. Si cuenta con radiografías recientes, puede traerlas a la consulta.',
+      },
+      {
+        question: '¿Puedo tener una caries aunque no me duela?',
+        answer:
+          'Sí. Una caries puede avanzar sin causar dolor, especialmente en sus etapas iniciales. Los controles permiten detectarla y determinar si requiere medidas preventivas, seguimiento o una restauración.',
+      },
+    ],
     professionalId: 'stephanie-ramos',
   },
   {
