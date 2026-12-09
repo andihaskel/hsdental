@@ -1,22 +1,18 @@
 ---
-import { Image } from 'astro:assets';
 import { nav, site } from '../../data/site';
-import logo from '../../assets/images/logo-hs.png';
 import Icon from '../ui/Icon.astro';
 ---
 
 <header class="sticky top-0 z-40 border-b border-line bg-white">
   <div class="site-container flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
     <a href="/" class="flex items-center gap-3 leading-none">
-      <Image
-        src={logo}
+      <img
+        src="/logo.png"
         alt={`Logo de ${site.shortName}`}
-        width={80}
-        height={73}
-        widths={[40, 80]}
-        sizes="40px"
-        loading="eager"
+        width="40"
+        height="40"
         class="size-9 shrink-0 object-contain sm:size-10"
+        decoding="async"
       />
       <span>
         <span class="block text-[0.72rem] font-medium tracking-[0.2em] sm:text-[0.8rem]">HASKEL SOCOLOVSKY</span>
@@ -53,15 +49,13 @@ import Icon from '../ui/Icon.astro';
   <div class="flex h-full flex-col">
     <div class="site-container flex h-16 items-center justify-between border-b border-line">
       <a href="/" class="flex items-center gap-3 leading-none" data-close-nav>
-        <Image
-          src={logo}
+        <img
+          src="/logo.png"
           alt={`Logo de ${site.shortName}`}
-          width={80}
-          height={73}
-          widths={[40, 80]}
-          sizes="40px"
-          loading="eager"
+          width="36"
+          height="36"
           class="size-9 shrink-0 object-contain"
+          decoding="async"
         />
         <span>
           <span class="block text-[0.72rem] font-medium tracking-[0.2em]">HASKEL SOCOLOVSKY</span>
