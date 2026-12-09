@@ -56,9 +56,9 @@ export const site = {
       'https://maps.google.com/maps?q=Av.%20Sarmiento%202553%2C%20Montevideo%2C%20Uruguay&z=16&output=embed',
   },
   hours: {
-    summary: 'Lunes a viernes, 9 a 20 h',
+    summary: 'Lunes a viernes, 9 a 20\u00a0h',
     days: 'Lunes a viernes',
-    time: '9 a 20 h',
+    time: '9 a 20\u00a0h',
     /** Schema.org OpeningHoursSpecification */
     opens: '09:00',
     closes: '20:00',

@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { site } from '../../data/site';
 import { treatments } from '../../data/treatments';
-import { team } from '../../data/team';
 import { breadcrumbSchema, treatmentFaqSchema, treatmentPageSchema } from '../../utils/schema';
 
 export function getStaticPaths() {
@@ -13,9 +12,6 @@ export function getStaticPaths() {
 }
 
 const { treatment } = Astro.props;
-const professional = treatment.professionalId
-  ? team.find((person) => person.id === treatment.professionalId)
-  : undefined;
 const others = treatments.filter((item) => item.id !== treatment.id).slice(0, 4);
 const faqSchema = treatmentFaqSchema(treatment);
 
@@ -88,18 +84,9 @@ const schemas = [
         )
       }
 
-      <div class="mt-10 max-w-2xl space-y-3 text-sm leading-relaxed text-muted">
-        <p>
-          La consulta se realiza en {site.address.lineFull}. Horario: {site.hours.summary}.
-        </p>
-        {
-          professional ? (
-            <p>
-              En el equipo, {professional.name} está a cargo de {professional.specialty.toLowerCase()}.
-            </p>
-          ) : null
-        }
-      </div>
+      <p class="mt-10 max-w-2xl text-sm leading-relaxed text-muted">
+        La consulta se realiza en {site.address.lineFull}. Horario: {site.hours.summary}.
+      </p>
 
       <div class="mt-10 flex flex-wrap items-center gap-5">
         <a href={site.whatsapp.href} class="btn btn-solid" target="_blank" rel="noopener noreferrer">
