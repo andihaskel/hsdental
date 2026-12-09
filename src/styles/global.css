@@ -2,8 +2,6 @@
 
 @theme {
   --font-sans: "Inter Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  /* Forces a new production stylesheet hash after a bad Vercel redirect cache. */
-  --seo-asset-rev: 2;
   --color-ink: #18191b;
   --color-body: #45484a;
   --color-muted: #5e6263;
@@ -54,6 +52,11 @@
   .site-container {
     width: min(73.5rem, calc(100% - 2.5rem));
     margin-inline: auto;
+  }
+
+  /* Used once to force a new hashed stylesheet after a cached Vercel redirect. */
+  .asset-rev-20261208 {
+    --asset-rev: 1;
   }
 
   .eyebrow {
