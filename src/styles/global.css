@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
-/* Cache-bust marker for production stylesheet hash. */
-
 @theme {
   --font-sans: "Inter Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Forces a new production stylesheet hash after a bad Vercel redirect cache. */
+  --seo-asset-rev: 2;
   --color-ink: #18191b;
   --color-body: #45484a;
   --color-muted: #5e6263;
